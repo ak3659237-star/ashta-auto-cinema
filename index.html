@@ -3,54 +3,70 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ashtavakra Omni Media Studio</title>
+<title>Ashtavakra Live AI Cinema & Radio Studio</title>
 <style>
   * { box-sizing: border-box; font-family: system-ui, sans-serif; }
-  body { background: #070b14; color: #f8fafc; margin: 0; padding: 12px; }
-  h2 { color: #38bdf8; margin: 0 0 10px 0; font-size: 18px; }
+  body { background: #060913; color: #f8fafc; margin: 0; padding: 12px; }
+  h2 { color: #38bdf8; margin: 0 0 10px 0; font-size: 18px; display: flex; justify-content: space-between; align-items: center; }
+  .badge { background: #064e3b; color: #34d399; font-size: 11px; padding: 3px 8px; border-radius: 12px; border: 1px solid #10b981; }
   .tabs { display: flex; gap: 5px; margin-bottom: 10px; }
-  .tab { flex: 1; background: #131c2e; border: 1px solid #263552; color: #94a3b8; padding: 9px 4px; border-radius: 8px; text-align: center; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .tab { flex: 1; background: #111827; border: 1px solid #1f2937; color: #94a3b8; padding: 9px 4px; border-radius: 8px; text-align: center; font-size: 12px; font-weight: bold; cursor: pointer; }
   .tab.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
   .panel { display: none; }
   .panel.active { display: block; }
   .card { background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
   label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 4px; font-weight: bold; }
-  input, select, textarea { width: 100%; background: #070b14; color: #fff; border: 1px solid #374151; border-radius: 6px; padding: 8px; font-size: 13px; margin-bottom: 8px; }
+  input, select, textarea { width: 100%; background: #060913; color: #fff; border: 1px solid #374151; border-radius: 6px; padding: 8px; font-size: 13px; margin-bottom: 8px; }
   .row { display: flex; gap: 8px; }
   .row > div { flex: 1; }
   button { background: #16a34a; color: #fff; border: none; padding: 11px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px; width: 100%; margin-top: 4px; }
   button.ai { background: #7c3aed; }
   button.sec { background: #2563eb; }
-  button.yt { background: #dc2626; }
-  button:disabled { background: #374151; }
-  .cast-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #070b14; padding: 6px 8px; border-radius: 6px; margin-bottom: 5px; border-left: 3px solid #38bdf8; }
+  button.stop { background: #dc2626; }
+  button:disabled { background: #374151; cursor: not-allowed; }
+  .cast-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #060913; padding: 6px 8px; border-radius: 6px; margin-bottom: 5px; border-left: 3px solid #38bdf8; }
   .cast-row span { font-size: 13px; font-weight: bold; flex: 1; }
   .cast-row select { flex: 1.5; margin: 0; padding: 5px; }
-  .prog-wrap { background: #070b14; border-radius: 8px; height: 22px; width: 100%; overflow: hidden; border: 1px solid #374151; margin-top: 8px; display: none; }
-  .prog-bar { background: linear-gradient(90deg, #7c3aed, #22c55e); height: 100%; width: 0%; transition: width 0.3s; text-align: center; font-size: 12px; font-weight: bold; line-height: 22px; }
-  .status { text-align: center; color: #facc15; font-size: 13px; margin-top: 8px; font-weight: bold; }
-  .saved-box { background: #064e3b; border: 1px solid #10b981; color: #d1fae5; padding: 10px; border-radius: 6px; font-size: 12px; margin-top: 8px; display: none; }
-  audio, video { width: 100%; margin-top: 10px; border-radius: 8px; }
+  .status { text-align: center; color: #facc15; font-size: 13px; margin: 8px 0; font-weight: bold; min-height: 20px; }
+  canvas { width: 100%; height: 180px; background: #030712; border-radius: 8px; border: 1px solid #1f2937; margin-top: 8px; }
 </style>
 </head>
 <body>
 
-<h2>🧰 অষ্টাবক্র অল-ইন-ওয়ান স্টুডিও</h2>
+<h2>🌐 অষ্টাবক্র লাইভ স্টুডিও <span class="badge">LIVE CLOUD</span></h2>
 
 <div class="tabs">
-  <div class="tab active" onclick="switchTab(0)">১. গল্প ও AI স্ক্রিপ্ট</div>
-  <div class="tab" onclick="switchTab(1)">২. কাস্টিং ও অডিও</div>
+  <div class="tab active" onclick="switchTab(0)">১. গল্প ও AI</div>
+  <div class="tab" onclick="switchTab(1)">২. কাস্টিং ও BGM</div>
   <div class="tab" onclick="switchTab(2)">৩. ভিডিও ও SEO</div>
 </div>
 
+<!-- ট্যাব ১: গল্প ও AI -->
 <div class="panel active" id="p0">
   <div class="card">
-    <label>OpenRouter API Key (ব্রাউজারে সেভ থাকবে):</label>
-    <input type="password" id="apiKeyInput" placeholder="sk-or-v1-..." onchange="localStorage.setItem('ashta_or_key', this.value)">
+    <label>OpenRouter API Key (আপনার ব্রাউজারেই সুরক্ষিত থাকবে):</label>
+    <input type="password" id="apiKey" placeholder="sk-or-v1-..." onchange="localStorage.setItem('ashta_live_key', this.value)">
 
-    <label>গল্পের ক্যাটাগরি ও অধ্যায় সংখ্যা:</label>
+    <label>গল্পের ক্যাটাগরি (১৫+ ধরন) ও অধ্যায়:</label>
     <div class="row">
-      <div><select id="catSelect"></select></div>
+      <div>
+        <select id="catSelect">
+          <option value="ভৌতিক ও অলৌকিক গল্প">👻 ভৌতিক ও অলৌকিক গল্প</option>
+          <option value="গোয়েন্দা ও রহস্য ভেদ">🕵️ গোয়েন্দা ও রহস্য ভেদ</option>
+          <option value="রোমান্টিক ও ভালোবাসার গল্প">❤️ রোমান্টিক ও ভালোবাসার গল্প</option>
+          <option value="ক্রাইম ও সাসপেন্স থ্রিলার">🔪 ক্রাইম ও সাসপেন্স থ্রিলার</option>
+          <option value="সায়েন্স ফিকশন ও মহাকাশ">🚀 সায়েন্স ফিকশন ও মহাকাশ</option>
+          <option value="জীবনমুখী ও মোটিভেশনাল">🔥 জীবনমুখী ও মোটিভেশনাল</option>
+          <option value="পারিবারিক ও সামাজিক ড্রামা">🏡 পারিবারিক ও সামাজিক ড্রামা</option>
+          <option value="ঐতিহাসিক ও রাজকীয় কাহিনী">🏛️ ঐতিহাসিক ও রাজকীয় কাহিনী</option>
+          <option value="পৌরাণিক ও লোককথা">🔱 পৌরাণিক ও লোককথা</option>
+          <option value="হাস্যরসাত্মক ও কমেডি নাটক">😂 হাস্যরসাত্মক ও কমেডি নাটক</option>
+          <option value="রূপকথা ও ছোটদের গল্প">🧚 রূপকথা ও ছোটদের গল্প</option>
+          <option value="পূর্ণাঙ্গ এফএম রেডিও নাটক">📻 পূর্ণাঙ্গ এফএম রেডিও নাটক</option>
+          <option value="সিনেমার দৃশ্য ও সংলাপ স্ক্রিপ্ট">🎬 সিনেমার দৃশ্য ও সংলাপ স্ক্রিপ্ট</option>
+          <option value="আবেগী কবিতা ও আবৃত্তি">📜 আবেগী কবিতা ও আবৃত্তি</option>
+        </select>
+      </div>
       <div>
         <select id="chapSelect">
           <option value="2">ছোট (২ অধ্যায়)</option>
@@ -60,60 +76,84 @@
         </select>
       </div>
     </div>
-    <input type="text" id="topicInput" placeholder="ঐচ্ছিক: গল্পের বিষয় (যেমন: সুন্দরবনের পুরনো মন্দির)">
-    <button class="ai" onclick="generateStory()">✍️ AI দিয়ে অটো গল্প তৈরি করুন</button>
+    <input type="text" id="topicInput" placeholder="ঐচ্ছিক: গল্পের বিষয় (যেমন: সুন্দরবনের পুরনো রাজবাড়ি)">
+    <button class="ai" id="genBtn" onclick="generateStory()">✍️ AI দিয়ে অটো গল্প তৈরি করুন</button>
   </div>
 
   <div class="card">
-    <label>স্ক্রিপ্ট এডিটর (.txt আপলোড বা ডাউনলোড করুন):</label>
+    <label>গল্পের স্ক্রিপ্ট (.txt আপলোড বা ডাউনলোড):</label>
     <div class="row">
       <div><input type="file" accept=".txt" onchange="loadTxt(event)"></div>
-      <div><button class="sec" style="margin:0;padding:8px;" onclick="downloadTxt()">📥 স্ক্রিপ্ট সেভ (.txt)</button></div>
+      <div><button class="sec" style="margin:0;padding:8px;" onclick="downloadTxt()">📥 স্ক্রিপ্ট ডাউনলোড (.txt)</button></div>
     </div>
-    <textarea id="storyBox" rows="8" oninput="scanChars()"></textarea>
+    <textarea id="storyBox" rows="8" oninput="scanChars()">রাতের নিস্তব্ধ গ্রামে পুরনো জমিদার বাড়ির সামনে চারজন দাঁড়িয়ে আছে।
+অমিত: দরজাটা ভেতর থেকে বন্ধ, কিন্তু ভেতরে আলো জ্বলছে!
+রিনা: আমার খুব ভয় করছে অমিত, চলো আমরা ফিরে যাই।
+দাদু: ভয় পেলে চলবে না বৌমা, এই বাড়ির রহস্য আজ ভেদ করতেই হবে।
+অজানা কণ্ঠ: কে তোমরা? মধ্যরাতে এই অভিশপ্ত বাড়িতে কী চাও?
+মিনা: ও মাগো! ওটা কিসের আওয়াজ হলো?</textarea>
   </div>
 </div>
 
+<!-- ট্যাব ২: কাস্টিং ও BGM -->
 <div class="panel" id="p1">
   <div class="card">
-    <label>চরিত্র কাস্টিং (প্রতিটি চরিত্র আলাদা মানুষ):</label>
-    <div id="castList"><div style="font-size:12px;color:#64748b;">আগে ১ নম্বর ট্যাবে গল্প লিখুন।</div></div>
+    <label>চরিত্র কাস্টিং (প্রতিটি চরিত্রের আলাদা সুর):</label>
+    <div id="castList"></div>
   </div>
+
   <div class="card">
-    <label>ব্যাকগ্রাউন্ড মিউজিক (BGM):</label>
-    <select id="bgmSelect"></select>
-    <label>অথবা নিজের মিউজিক (.mp3) দিন:</label>
-    <input type="file" id="customBgm" accept="audio/*">
-    <button id="audioBtn" onclick="buildAudio()">🎧 অডিও (MP3) তৈরি করুন</button>
+    <label>লাইভ ব্যাকগ্রাউন্ড মিউজিক (BGM):</label>
+    <select id="bgmSelect">
+      <option value="horror">👻 ভৌতিক ও সাসপেন্স ড্রোন BGM</option>
+      <option value="rain">🌧️ বৃষ্টির শব্দ ও রাতের আবহ BGM</option>
+      <option value="calm">🎹 শান্ত ও রোমান্টিক হারমোনি BGM</option>
+      <option value="none">🔇 মিউজিক ছাড়া (শুধু কণ্ঠ)</option>
+    </select>
+    <div class="row">
+      <div><button id="playBtn" onclick="playLiveDrama()">▶ BGM-সহ লাইভ গল্প চালান</button></div>
+      <div><button class="stop" onclick="stopLiveDrama()">⏹ থামান</button></div>
+    </div>
   </div>
 </div>
 
+<!-- ট্যাব ৩: ভিডিও ও SEO -->
 <div class="panel" id="p2">
   <div class="card">
-    <label>কভার/থাম্বনেইল ছবি দিন (ঐচ্ছিক):</label>
-    <input type="file" id="coverImg" accept="image/*">
-    <div class="row">
-      <div><button class="yt" id="ytBtn" onclick="buildVideo('youtube')" disabled>📺 YouTube (16:9)</button></div>
-      <div><button class="sec" id="fbBtn" onclick="buildVideo('reels')" disabled>📱 FB/Insta Reels (9:16)</button></div>
-    </div>
+    <label>লাইভ ভিজ্যুয়ালাইজার ও স্ক্রিন ক্যানভাস:</label>
+    <canvas id="vizCanvas" width="640" height="360"></canvas>
+    <div style="font-size:11px;color:#94a3b8;margin-top:6px;">* ২ নম্বর ট্যাবে গল্প চালিয়ে এখানে লাইভ অ্যানিমেশন দেখতে ও স্ক্রিন রেকর্ড করতে পারবেন।</div>
   </div>
+
   <div class="card">
-    <label>YouTube ও Facebook টাইটেল ও হ্যাশট্যাগ:</label>
-    <textarea id="seoBox" rows="4" readonly></textarea>
+    <label>YouTube ও Facebook আপলোড টাইটেল ও হ্যাশট্যাগ:</label>
+    <textarea id="seoBox" rows="4" readonly>🔥 ভৌতিক ও অলৌকিক গল্প | বাংলা অডিও ড্রামা
+#BanglaAudioStory #SundaySuspenseStyle #AshtavakraStudio #BanglaGolpo</textarea>
     <button class="sec" onclick="copySeo()">📋 টাইটেল ও ট্যাগ কপি করুন</button>
   </div>
 </div>
 
 <div class="card">
-  <div class="prog-wrap" id="progWrap"><div class="prog-bar" id="progBar">0%</div></div>
   <div class="status" id="statusText">প্রস্তুত...</div>
-  <div class="saved-box" id="savedBox"></div>
-  <audio id="audioPlayer" controls style="display:none;"></audio>
-  <video id="vidPlayer" controls style="display:none;"></video>
 </div>
 
 <script>
-let VOICES = {}, savedRoles = {}, currentAudio = "", timer = null;
+const VOICE_PROFILES = {
+  "female_1": { label: "তরুণী ১ (মিষ্টি সুর)", pitch: 1.32, rate: 1.02 },
+  "female_2": { label: "তরুণী ২ (চঞ্চল সুর)", pitch: 1.58, rate: 1.10 },
+  "female_3": { label: "নারী ৩ (শান্ত ও গম্ভীর)", pitch: 1.05, rate: 0.94 },
+  "male_1":   { label: "তরুণ / নায়ক (স্পষ্ট)", pitch: 0.85, rate: 1.02 },
+  "male_2":   { label: "পুরুষ ২ (গম্ভীর)", pitch: 0.72, rate: 0.95 },
+  "old_man":  { label: "বৃদ্ধ / দাদু (ভারী)", pitch: 0.58, rate: 0.84 },
+  "villain":  { label: "রহস্যময় / ভিলেন", pitch: 0.50, rate: 0.88 }
+};
+
+let savedRoles = {};
+let isPlaying = false;
+let audioCtx = null;
+let bgmNodes = [];
+
+document.getElementById('apiKey').value = localStorage.getItem('ashta_live_key') || '';
 
 function switchTab(idx) {
   document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === idx));
@@ -121,38 +161,188 @@ function switchTab(idx) {
   if (idx === 1) scanChars();
 }
 
-async function initToolbox() {
-  document.getElementById('apiKeyInput').value = localStorage.getItem('ashta_or_key') || '';
-  const res = await fetch('/config');
-  const cfg = await res.json();
-  VOICES = cfg.voices;
-  cfg.categories.forEach(c => document.getElementById('catSelect').innerHTML += `<option value="${c.name}">${c.name}</option>`);
-  cfg.bgms.forEach(b => document.getElementById('bgmSelect').innerHTML += `<option value="${b.id}">${b.name}</option>`);
+function scanChars() {
+  const lines = document.getElementById('storyBox').value.split('\n');
+  const div = document.getElementById('castList');
+  const chars = [];
+  lines.forEach(l => {
+    if (l.includes(':') && !l.startsWith('পর্ব') && !l.startsWith('অধ্যায়') && !l.startsWith('দৃশ্য')) {
+      const n = l.split(':')[0].trim();
+      if (n && !chars.includes(n)) chars.push(n);
+    }
+  });
+  div.innerHTML = "";
+  const keys = Object.keys(VOICE_PROFILES);
+  chars.forEach((name, idx) => {
+    if (!savedRoles[name]) savedRoles[name] = keys[idx % keys.length];
+    let opts = keys.map(k => `<option value="${k}" ${savedRoles[name]===k?'selected':''}>${VOICE_PROFILES[k].label}</option>`).join('');
+    div.innerHTML += `<div class="cast-row"><span>🎭 ${name}</span><select onchange="savedRoles['${name}']=this.value">${opts}</select></div>`;
+  });
 }
 
 async function generateStory() {
-  const cat_name = document.getElementById('catSelect').value;
-  const chapters = document.getElementById('chapSelect').value;
-  const topic = document.getElementById('topicInput').value;
-  const api_key = document.getElementById('apiKeyInput').value.trim();
-  if (api_key) localStorage.setItem('ashta_or_key', api_key);
+  const cat = document.getElementById('catSelect').value;
+  const chaps = parseInt(document.getElementById('chapSelect').value);
+  const topic = document.getElementById('topicInput').value.trim();
+  const apiKey = document.getElementById('apiKey').value.trim();
+  if (apiKey) localStorage.setItem('ashta_live_key', apiKey);
 
-  document.getElementById('statusText').innerText = "✍️ গল্প তৈরি হচ্ছে...";
-  const res = await fetch('/auto_write', {
-    method: 'POST', headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({ cat_name, chapters, topic, api_key })
-  });
-  const data = await res.json();
-  document.getElementById('storyBox').value = data.story;
-  document.getElementById('seoBox').value = data.seo;
+  const btn = document.getElementById('genBtn');
+  const status = document.getElementById('statusText');
+  btn.disabled = true;
+  status.innerText = "✍️ গল্প তৈরি হচ্ছে... একটু অপেক্ষা করুন...";
+
+  if (apiKey) {
+    const prompt = `Write a rich Bengali audio drama story in category '${cat}' with ${chaps} chapters. Topic: ${topic}. Format strictly as 'CharacterName: Dialogue'. Narrator lines without colon. Chapter titles like 'অধ্যায় ১ - শিরোনাম' without colon. Use 5 distinct characters. No markdown or asterisks.`;
+    const models = ["google/gemini-2.0-flash-exp:free", "meta-llama/llama-3.3-70b-instruct:free", "qwen/qwen-2.5-72b-instruct:free"];
+    for (let mod of models) {
+      try {
+        const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+          method: "POST",
+          headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ model: mod, messages: [{ role: "user", content: prompt }] })
+        });
+        const data = await res.json();
+        if (data.choices && data.choices[0]) {
+          const text = data.choices[0].message.content.replace(/\*/g, '').trim();
+          document.getElementById('storyBox').value = text;
+          document.getElementById('seoBox').value = `🔥 ${cat} ${topic ? '- ' + topic : ''} | বাংলা অডিও ড্রামা\n#BanglaAudioStory #AshtavakraStudio #BanglaGolpo`;
+          scanChars();
+          status.innerText = "✅ OpenRouter AI থেকে নতুন গল্প তৈরি হয়েছে!";
+          btn.disabled = false;
+          return;
+        }
+      } catch (e) {}
+    }
+  }
+
+  // অফলাইন বিল্ট-ইন গল্প (যদি API Key না থাকে বা নেট ব্যস্ত থাকে)
+  let lines = [`${cat} - এক অজানা অধ্যায়ের সূচনা।`];
+  for (let c = 1; c <= chaps; c++) {
+    lines.push(`অধ্যায় ${c} - রহস্যের গভীরতা`);
+    lines.push(`অমিত: চারপাশের পরিবেশটা হঠাৎ কেমন বদলে গেল রিনা!`);
+    lines.push(`রিনা: আমার বুকটা ধড়ফড় করছে অমিত, চলো আমরা সাবধানে এগোই।`);
+    lines.push(`দাদু: ভয় পেলে চলবে না, সত্যের মুখোমুখি হতেই হবে।`);
+    lines.push(`অজানা কণ্ঠ: তোমরা কেউ এখান থেকে সহজে বেরোতে পারবে না!`);
+  }
+  document.getElementById('storyBox').value = lines.join('\n');
   scanChars();
-  document.getElementById('statusText').innerText = `✅ গল্প প্রস্তুত (${data.source})! এবার ২ নম্বর ট্যাবে যান।`;
+  status.innerText = "✅ গল্প প্রস্তুত! এবার ২ নম্বর ট্যাবে গিয়ে প্লে করুন।";
+  btn.disabled = false;
+}
+
+function startBGM(mode) {
+  stopBGM();
+  if (mode === "none") return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const gain = audioCtx.createGain();
+  gain.gain.value = 0.06;
+  gain.connect(audioCtx.destination);
+
+  if (mode === "rain") {
+    const bufSize = audioCtx.sampleRate * 2;
+    const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buf; noise.loop = true;
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = "lowpass"; filter.frequency.value = 600;
+    noise.connect(filter); filter.connect(gain);
+    noise.start();
+    bgmNodes.push(noise);
+  } else {
+    const freqs = mode === "horror" ? [55, 58, 110] : [174, 261.6, 329.6];
+    freqs.forEach(f => {
+      const osc = audioCtx.createOscillator();
+      osc.type = "sine"; osc.frequency.value = f;
+      osc.connect(gain); osc.start();
+      bgmNodes.push(osc);
+    });
+  }
+}
+
+function stopBGM() {
+  bgmNodes.forEach(n => { try { n.stop(); } catch(e){} });
+  bgmNodes = [];
+  if (audioCtx) { try { audioCtx.close(); } catch(e){} audioCtx = null; }
+}
+
+function speakLine(text, cfg) {
+  return new Promise(resolve => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "bn-IN";
+    u.pitch = cfg.pitch;
+    u.rate = cfg.rate;
+    const voices = speechSynthesis.getVoices().filter(v => v.lang.includes("bn"));
+    if (voices.length > 0) u.voice = voices[0];
+    u.onend = () => setTimeout(resolve, 350);
+    u.onerror = () => resolve();
+    speechSynthesis.speak(u);
+  });
+}
+
+async function playLiveDrama() {
+  stopLiveDrama();
+  scanChars();
+  isPlaying = true;
+  startBGM(document.getElementById('bgmSelect').value);
+  drawVisualizer();
+
+  const lines = document.getElementById('storyBox').value.split('\n').filter(l => l.trim());
+  const status = document.getElementById('statusText');
+
+  for (let line of lines) {
+    if (!isPlaying) break;
+    let sp = "কথক", dl = line.trim();
+    let cfg = { pitch: 1.0, rate: 0.96 };
+
+    if (line.includes(':') && !line.startsWith('পর্ব') && !line.startsWith('অধ্যায়')) {
+      const parts = line.split(':');
+      sp = parts[0].trim();
+      dl = parts.slice(1).join(':').trim();
+      const roleKey = savedRoles[sp] || "female_1";
+      cfg = VOICE_PROFILES[roleKey] || cfg;
+    }
+    status.innerText = `🎙️ লাইভ চলছে: ${sp}`;
+    await speakLine(dl, cfg);
+  }
+
+  stopLiveDrama();
+  status.innerText = "✅ গল্প সম্প্রচার শেষ হয়েছে!";
+}
+
+function stopLiveDrama() {
+  isPlaying = false;
+  speechSynthesis.cancel();
+  stopBGM();
+  document.getElementById('statusText').innerText = "⏹ থামানো হয়েছে";
+}
+
+function drawVisualizer() {
+  const canvas = document.getElementById('vizCanvas');
+  const ctx = canvas.getContext('2d');
+  function frame() {
+    if (!isPlaying) return;
+    ctx.fillStyle = "#030712";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "bold 20px sans-serif";
+    ctx.fillText("🎙️ ASHTAVAKRA LIVE RADIO", 170, 50);
+    for (let i = 0; i < 40; i++) {
+      const h = Math.random() * 140 + 10;
+      ctx.fillStyle = i % 2 === 0 ? "#38bdf8" : "#22c55e";
+      ctx.fillRect(40 + i * 14, 220 - h / 2, 8, h);
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
 }
 
 function loadTxt(e) {
   const f = e.target.files[0]; if (!f) return;
   const r = new FileReader();
-  r.onload = (ev) => { document.getElementById('storyBox').value = ev.target.result; scanChars(); };
+  r.onload = ev => { document.getElementById('storyBox').value = ev.target.result; scanChars(); };
   r.readAsText(f);
 }
 
@@ -162,78 +352,13 @@ function downloadTxt() {
   a.download = "Ashta_Story_Script.txt"; a.click();
 }
 
-function scanChars() {
-  const lines = document.getElementById('storyBox').value.split('\n');
-  const div = document.getElementById('castList'), chars = [];
-  lines.forEach(l => {
-    if (l.includes(':') && !l.startsWith('পর্ব') && !l.startsWith('অধ্যায়') && !l.startsWith('দৃশ্য')) {
-      const n = l.split(':')[0].trim();
-      if (n && !chars.includes(n)) chars.push(n);
-    }
-  });
-  if (!chars.length) return;
-  div.innerHTML = "";
-  const vKeys = Object.keys(VOICES);
-  chars.forEach((name, idx) => {
-    if (!savedRoles[name]) savedRoles[name] = vKeys[idx % vKeys.length];
-    let opts = vKeys.map(k => `<option value="${k}" ${savedRoles[name]===k?'selected':''}>${VOICES[k].label}</option>`).join('');
-    div.innerHTML += `<div class="cast-row"><span>🎭 ${name}</span><select onchange="savedRoles['${name}']=this.value">${opts}</select></div>`;
-  });
+function copySeo() {
+  navigator.clipboard.writeText(document.getElementById('seoBox').value);
+  alert("টাইটেল ও হ্যাশট্যাগ কপি হয়েছে!");
 }
 
-async function buildAudio() {
-  const story = document.getElementById('storyBox').value.trim();
-  if (!story) return alert("আগে ১ নম্বর ট্যাবে গল্প লিখুন!");
-  const fd = new FormData();
-  fd.append("story", story); fd.append("roles", JSON.stringify(savedRoles));
-  fd.append("bgm", document.getElementById('bgmSelect').value);
-  const bgmFile = document.getElementById('customBgm');
-  if (bgmFile.files.length > 0) fd.append("custom_bgm", bgmFile.files[0]);
-
-  document.getElementById('audioBtn').disabled = true;
-  document.getElementById('progWrap').style.display = "block";
-  document.getElementById('savedBox').style.display = "none";
-  await fetch('/start_job', { method: 'POST', body: fd });
-  timer = setInterval(pollStatus, 1000);
-}
-
-async function buildVideo(fmt) {
-  if (!currentAudio) return alert("আগে অডিও তৈরি করুন!");
-  const fd = new FormData();
-  fd.append("audio_file", currentAudio); fd.append("format_type", fmt);
-  const img = document.getElementById('coverImg');
-  if (img.files.length > 0) fd.append("cover", img.files[0]);
-
-  document.getElementById('ytBtn').disabled = true;
-  document.getElementById('fbBtn').disabled = true;
-  document.getElementById('progWrap').style.display = "block";
-  await fetch('/make_video', { method: 'POST', body: fd });
-  timer = setInterval(pollStatus, 1000);
-}
-
-async function pollStatus() {
-  const st = await (await fetch('/status')).json();
-  document.getElementById('progBar').style.width = st.percent + "%";
-  document.getElementById('progBar').innerText = st.percent + "%";
-  document.getElementById('statusText').innerText = st.message;
-
-  if (!st.running && st.percent === 100) {
-    clearInterval(timer);
-    if (st.audio_file) currentAudio = st.audio_file;
-    document.getElementById('audioBtn').disabled = false;
-    document.getElementById('ytBtn').disabled = !currentAudio;
-    document.getElementById('fbBtn').disabled = !currentAudio;
-    const sb = document.getElementById('savedBox');
-    sb.style.display = "block"; sb.innerHTML = `📁 <b>ফাইলে সেভ হয়েছে:</b> <code>${st.saved_path}</code>`;
-    if (st.video_url) { const vp = document.getElementById('vidPlayer'); vp.src = st.video_url; vp.style.display = "block"; vp.play(); }
-    else if (st.audio_url) { const ap = document.getElementById('audioPlayer'); ap.src = st.audio_url; ap.style.display = "block"; ap.play(); }
-  } else if (!st.running && st.percent < 100) {
-    clearInterval(timer); document.getElementById('audioBtn').disabled = false;
-  }
-}
-
-function copySeo() { navigator.clipboard.writeText(document.getElementById('seoBox').value); alert("কপি হয়েছে!"); }
-initToolbox();
+speechSynthesis.onvoiceschanged = () => scanChars();
+scanChars();
 </script>
 </body>
 </html>
