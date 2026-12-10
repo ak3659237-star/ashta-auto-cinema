@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ashtavakra Hybrid Mega-Serial & Audio Cinema Studio</title>
+<title>Ashtavakra Online Mega-Serial & Audio Studio</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui,sans-serif}
 body{background:#050811;color:#f8fafc;margin:0;padding:12px}
@@ -13,18 +13,25 @@ label{display:block;font-size:12px;color:#94a3b8;margin-bottom:4px;font-weight:b
 input,select{width:100%;background:#050811;color:#fff;border:1px solid #334155;border-radius:7px;padding:9px;font-size:13px;margin-bottom:9px}
 .row{display:flex;gap:8px}.row>div{flex:1}
 button{background:#16a34a;color:#fff;border:none;padding:12px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:14px;width:100%;margin-top:5px}
+button.test{background:#0284c7;padding:9px;font-size:13px;margin-bottom:10px}
 button.next{background:#7c3aed}
+button.stop{background:#dc2626}
+button:disabled{background:#1e293b;color:#64748b}
 .prog{background:#1e293b;height:14px;border-radius:7px;overflow:hidden;margin:12px 0 6px}
 .bar{background:#22c55e;height:100%;width:0%;transition:width 0.3s}
 .status{text-align:center;color:#facc15;font-size:12px;font-weight:bold;min-height:20px}
-.mem-card{background:#050811;border:1px solid #334155;padding:8px;border-radius:7px;margin-top:8px;font-size:12px}
+.dl-box{margin-top:10px;background:#064e3b;border:1px solid #10b981;padding:10px;border-radius:8px;display:none}
+.dl-btn{display:block;background:#10b981;color:#022c22;padding:9px;border-radius:6px;font-weight:bold;text-decoration:none;margin-top:6px;font-size:13px;text-align:center}
+canvas{display:none}
 </style>
 </head>
 <body>
 <div class="box">
-  <h2>🎬 অষ্টাবক্র মেগা-সিরিয়াল ও সিনেমা ফ্যাক্টরি</h2>
+  <h2>🌐 অষ্টাবক্র ১০০% অনলাইন অডিও-সিনেমা স্টুডিও</h2>
 
-  <label>OpenRouter API Key (ঐচ্ছিক):</label>
+  <button class="test" onclick="testCloudVoice()">🔊 ১. আগে ভয়েস টেস্ট করুন (কথা শোনা যাচ্ছে কি না দেখুন)</button>
+
+  <label>OpenRouter API Key (দিলে প্রতিবার নতুন AI গল্প লিখবে):</label>
   <input type="password" id="apiKey" placeholder="sk-or-v1-..." onchange="localStorage.setItem('ashta_live_key',this.value)">
 
   <div class="row">
@@ -48,74 +55,289 @@ button.next{background:#7c3aed}
       </select>
     </div>
     <div>
-      <label>নিখুঁত সময় (মিনিট):</label>
+      <label>সঠিক সময় ও আউটপুট:</label>
       <select id="minSelect">
-        <option value="5">⏱️ ৫ মিনিট (দ্রুত টেস্ট)</option>
+        <option value="3">⏱️ ৩ মিনিট (দ্রুত টেস্ট)</option>
         <option value="15">⏱️ ১৫ মিনিট</option>
         <option value="30" selected>⏱️ ৩০ মিনিট</option>
-        <option value="60">⏱️ ১ ঘণ্টা (৬০ মি.)</option>
-        <option value="120">⏱️ ২ ঘণ্টা (১২০ মি.)</option>
+        <option value="60">⏱️ ১ ঘণ্টা</option>
+        <option value="120">⏱️ ২ ঘণ্টা</option>
       </select>
     </div>
   </div>
 
-  <label>নতুন গল্প বা সিরিয়ালের নাম:</label>
-  <input type="text" id="titleInput" placeholder="যেমন: অনুরাগের ছোঁয়া / জমিদার বাড়ির রহস্য">
-
-  <button onclick="startGen(false)">🚀 নতুন গল্প / পর্ব-১ তৈরি ও ডাউনলোড করুন</button>
-
-  <div style="margin-top:12px;border-top:1px solid #1e293b;padding-top:10px">
-    <label>আগের সিরিয়ালের পরের এপিসোড (Series Memory থেকে):</label>
-    <select id="savedSeriesSelect"><option value="">-- কোনো সেভ করা সিরিয়াল নেই --</option></select>
-    <button class="next" onclick="startGen(true)">⏭️ নির্বাচিত সিরিয়ালের পরবর্তী পর্ব বানান</button>
+  <div class="row">
+    <div>
+      <label>কী ফাইল ডাউনলোড হবে?</label>
+      <select id="outType">
+        <option value="video">🎬 ভিডিও (16:9) + 📄 স্ক্রিপ্ট</option>
+        <option value="audio">🎧 শুধু অডিও + 📄 স্ক্রিপ্ট</option>
+      </select>
+    </div>
+    <div>
+      <label>কভার ছবি (ঐচ্ছিক):</label>
+      <input type="file" accept="image/*" onchange="loadCover(event)" style="padding:6px;font-size:12px">
+    </div>
   </div>
 
-  <div class="prog"><div class="bar" id="bar"></div></div>
-  <div class="status" id="statusText">ইঞ্জিন সংযোগ পরীক্ষা করা হচ্ছে...</div>
-  <div id="fileList" class="mem-card" style="display:none"></div>
-</div>
+  <label>নতুন গল্প বা সিরিয়ালের নাম:</label>
+  <input type="text" id="titleInput" placeholder="যেমন: কুটুম / জমিদার বাড়ির রহস্য">
 
+  <button id="startBtn" onclick="startOnlineStudio(false)">🚀 নতুন গল্প / পর্ব-১ তৈরি ও ডাউনলোড করুন</button>
+
+  <div style="margin-top:10px;border-top:1px solid #1e293b;padding-top:10px">
+    <label>আগের সিরিয়ালের পরের এপিসোড (Series Memory):</label>
+    <select id="savedSeriesSelect"><option value="">-- কোনো সেভ করা সিরিয়াল নেই --</option></select>
+    <button id="nextBtn" class="next" onclick="startOnlineStudio(true)">⏭️ নির্বাচিত সিরিয়ালের পরবর্তী পর্ব বানান</button>
+  </div>
+
+  <button id="stopBtn" class="stop" onclick="stopStudio()" style="display:none;margin-top:8px">⏹ থামিয়ে এখনই ফাইল সেভ করুন</button>
+
+  <div class="prog"><div class="bar" id="bar"></div></div>
+  <div class="status" id="statusText">প্রস্তুত! কোনো Termux সার্ভার ছাড়াই চলবে।</div>
+
+  <div class="dl-box" id="dlBox">
+    <div style="color:#d1fae5;font-size:12px;font-weight:bold;text-align:center">✅ ফাইল তৈরি সম্পন্ন! নিচে চাপ দিয়ে সেভ করুন:</div>
+    <a id="dlTxt" class="dl-btn" href="#" download="Script.txt">📄 গল্পের স্ক্রিপ্ট (.txt)</a>
+    <a id="dlMedia" class="dl-btn" href="#" download="Story.webm">🎬 পূর্ণাঙ্গ ভিডিও / অডিও ফাইল</a>
+  </div>
+</div>
+<canvas id="bgCanvas" width="960" height="540"></canvas>
 <script>
-const ENGINE = "http://127.0.0.1:8097";
+const CATS = {
+  serial:     { chars:["তানিয়া","অনির্বাণ","মন্দিরা দেবী","ঠাকুমা সুমিত্রা"], freqs:[146.8,220] },
+  horror:     { chars:["জমিদার হরনাথ","তান্ত্রিক ভৈরব","রতন","অশরীরী ছায়া"], freqs:[55,110] },
+  detective:  { chars:["গোয়েন্দা প্রদোষ","তপেশ","ইন্সপেক্টর হালদার","মিসেস সেন"], freqs:[82,164] },
+  romantic:   { chars:["আরিয়ান","রাই","নীলাঞ্জনা","দাদু"], freqs:[174,261.6] },
+  thriller:   { chars:["বিক্রম","এসপি রাঠোর","মায়া","দালাল"], freqs:[65,130] },
+  historical: { chars:["সম্রাট বিক্রমাদিত্য","সেনাপতি রুদ্র","রাজকুমারী দেবযানী"], freqs:[130.8,196] },
+  mythology:  { chars:["মহর্ষি বশিষ্ঠ","অভিমন্যু","দেবী অরণ্যানী"], freqs:[136,204] },
+  scifi:      { chars:["ক্যাপ্টেন আরিয়ান","ড. নিহাল","এআই জারা"], freqs:[90,180] },
+  courtroom:  { chars:["জজ সাহেব","ব্যারিস্টার সেন","সরকারি উকিল"], freqs:[110,165] },
+  family:     { chars:["বাবা অরুণাভ","মা সুমিত্রা","রোহন","বৌমা অদিতি"], freqs:[164,246] },
+  comedy:     { chars:["নন্টে","ফন্টে","ম্যানেজার বাবু","পিসিমা"], freqs:[220,330] },
+  motivation: { chars:["গুরুদেব","সাগর","উদ্যোক্তা সুমন"], freqs:[196,293] },
+  fm_drama:   { chars:["ঘোষক","অভীক","সোহিনী","অজানা কণ্ঠ"], freqs:[120,180] },
+  poetry:     { chars:["কবি","মানসী","কথক"], freqs:[185,277] }
+};
+
+const LINES_POOL = [
+  "আজ এই বাড়ির সবার সামনে লুকানো সত্যিটা প্রকাশ পেতেই হবে, আর কোনো অজুহাত চলবে না।",
+  "তুমি যতই ষড়যন্ত্রের জাল বোনো না কেন, সত্য কখনো চাপা থাকে না, একদিন সব ফাঁস হবেই।",
+  "রাত গভীর হওয়ার আগেই আমাদের ওই পুরনো দলিলগুলো উদ্ধার করতে হবে, নইলে সব শেষ হয়ে যাবে।",
+  "ফোনে এখনই খবর পেলাম, শহরের শেষ প্রান্তের সেই নির্জন বাড়িতে কেউ একজন লুকিয়ে আছে।",
+  "আমার মন বলছে এই ঘটনার পেছনে এমন একজন মানুষের হাত আছে যাকে আমরা সবাই বিশ্বাস করি।",
+  "সাবধান! দরজার ওপাশে কেউ দাঁড়িয়ে আমাদের সব কথা আড়ি পেতে শুনছে, গলা নিচু করে কথা বলো।",
+  "গত দশ বছর ধরে যে রহস্য সবাইকে তাড়া করে বেড়াচ্ছে, আজ তার শেষ অধ্যায় লেখা হবে।",
+  "তোমার এত বড় সাহস! তুমি আমার চোখের দিকে তাকিয়ে এত বড় মিথ্যা কথা বলছ?",
+  "অন্ধকার যতই ঘন হোক না কেন, ভোরের আলো ঠিকই ফুটবে আর অপরাধী ধরা পড়বেই।",
+  "চলো, আর এক মুহূর্ত দেরি না করে এখনই আমরা আসল সত্যের মুখোমুখি হই।"
+];
+
+let running = false, audioCtx = null, streamDest = null, bgmNodes = [], recorder = null, chunks = [], coverImg = null, wakeLock = null;
 document.getElementById('apiKey').value = localStorage.getItem('ashta_live_key') || '';
 
-async function startGen(isNext) {
-  const title = isNext ? document.getElementById('savedSeriesSelect').value : document.getElementById('titleInput').value.trim();
-  if (!title) { alert("গল্প বা সিরিয়ালের নাম দিন!"); return; }
-  const payload = {
-    cat: document.getElementById('catSelect').value,
-    mins: parseInt(document.getElementById('minSelect').value),
-    title: title,
-    apiKey: document.getElementById('apiKey').value.trim(),
-    nextEp: isNext
-  };
-  await fetch(ENGINE + "/generate", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload) });
-}
-
-async function poll() {
-  try {
-    const r = await fetch(ENGINE + "/status");
-    const d = await r.json();
-    document.getElementById('bar').style.width = d.status.pct + "%";
-    document.getElementById('statusText').innerText = d.status.msg;
-
-    const sel = document.getElementById('savedSeriesSelect');
-    const curVal = sel.value;
-    const keys = Object.keys(d.memory || {});
-    if (keys.length > 0) {
-      sel.innerHTML = keys.map(k => `<option value="${k}" ${k===curVal?'selected':''}>📺 ${k} (শেষ পর্ব: ${d.memory[k].episode})</option>`).join('');
-    }
-    if (d.status.files && d.status.files.length > 0) {
-      const fl = document.getElementById('fileList');
-      fl.style.display = "block";
-      fl.innerHTML = "<b>📁 সেভ হওয়া ফাইলসমূহ:</b><br>" + d.status.files.map(f => "• " + f.split('/').pop()).join("<br>");
-    }
-  } catch (e) {
-    document.getElementById('statusText').innerText = "⚠️ Termux-এ ব্যাকগ্রাউন্ড ইঞ্জিন চালু নেই!";
+function refreshMemoryMenu() {
+  const mem = JSON.parse(localStorage.getItem('ashta_series_mem') || '{}');
+  const sel = document.getElementById('savedSeriesSelect');
+  const keys = Object.keys(mem);
+  if (keys.length > 0) {
+    sel.innerHTML = keys.map(k => `<option value="${k}">📺 ${k} (শেষ পর্ব: ${mem[k].ep})</option>`).join('');
   }
 }
-setInterval(poll, 2000);
-poll();
+refreshMemoryMenu();
+
+function loadCover(e) {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image(); img.onload = () => coverImg = img; img.src = URL.createObjectURL(f);
+}
+
+function setStatus(pct, msg) {
+  document.getElementById('bar').style.width = pct + '%';
+  document.getElementById('statusText').innerText = msg;
+}
+
+async function getCorsFreeTTSAudio(text) {
+  const q = encodeURIComponent(text.slice(0, 175));
+  const urls = [
+    `https://api.streamelements.com/kappa/v2/speech?voice=Tanishaa&text=${q}`,
+    `https://api.allorigins.win/raw?url=${encodeURIComponent("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=bn&q=" + q)}`
+  ];
+  for (let u of urls) {
+    try {
+      const res = await fetch(u);
+      if (res.ok) {
+        const blob = await res.blob();
+        if (blob.size > 400) return URL.createObjectURL(blob);
+      }
+    } catch (e) {}
+  }
+  return null;
+}
+
+async function testCloudVoice() {
+  setStatus(40, "🔊 ক্লাউড বাংলা ভয়েস সংযোগ পরীক্ষা করা হচ্ছে...");
+  const url = await getCorsFreeTTSAudio("নমস্কার, অষ্টাবক্র অনলাইন স্টুডিওর বাংলা কণ্ঠস্বর একদম পরিষ্কার শোনা যাচ্ছে।");
+  if (url) {
+    const a = new Audio(url);
+    await a.play();
+    setStatus(100, "✅ সফল! ক্লাউড বাংলা ভয়েস একদম স্পষ্ট শোনা যাচ্ছে এবং ভিডিওতে রেকর্ড হবে।");
+  } else {
+    setStatus(0, "⚠️ ইন্টারনেট বা ব্রাউজার থেকে ক্লাউড ভয়েস ব্লক হচ্ছে! ২ নম্বর (Termux) পদ্ধতি ব্যবহার করুন।");
+  }
+}
+
+async function startOnlineStudio(isNextEp) {
+  const title = isNextEp ? document.getElementById('savedSeriesSelect').value : document.getElementById('titleInput').value.trim();
+  if (!title) { alert("গল্প বা সিরিয়ালের নাম লিখুন!"); return; }
+
+  running = true;
+  document.getElementById('startBtn').disabled = true;
+  document.getElementById('nextBtn').disabled = true;
+  document.getElementById('stopBtn').style.display = 'block';
+  document.getElementById('dlBox').style.display = 'none';
+  try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
+
+  const catKey = document.getElementById('catSelect').value;
+  const targetMins = parseInt(document.getElementById('minSelect').value);
+  const outType = document.getElementById('outType').value;
+  const apiKey = document.getElementById('apiKey').value.trim();
+  if (apiKey) localStorage.setItem('ashta_live_key', apiKey);
+
+  const mem = JSON.parse(localStorage.getItem('ashta_series_mem') || '{}');
+  let epNum = 1, prevRecap = "", chars = (CATS[catKey] || CATS.serial).chars;
+  if (isNextEp && mem[title]) {
+    epNum = mem[title].ep + 1;
+    prevRecap = mem[title].recap;
+    chars = mem[title].chars;
+  }
+
+  setStatus(10, `✍️ ${title} (পর্ব ${epNum}) স্ক্রিপ্ট তৈরি হচ্ছে...`);
+  let scriptLines = [];
+  if (epNum > 1 && prevRecap) {
+    scriptLines.push(`কথক: ${title}, পর্ব ${epNum}। গত পর্বে আপনারা দেখেছেন, ${prevRecap}`);
+  } else {
+    scriptLines.push(`কথক: অষ্টাবক্র স্টুডিও নিবেদিত বিশেষ নিবেদন, ${title}, পর্ব ${epNum}।`);
+  }
+
+  if (apiKey) {
+    const prompt = `Write Episode ${epNum} of Bengali drama '${title}'. Characters: ${chars.join(', ')}. Previous recap: ${prevRecap}. Write 45 dramatic lines in format 'Character: Dialogue'. No markdown.`;
+    for (let mod of ["google/gemini-2.0-flash-exp:free", "meta-llama/llama-3.3-70b-instruct:free"]) {
+      try {
+        const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+          method: "POST", headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ model: mod, messages: [{ role: "user", content: prompt }] })
+        });
+        const d = await r.json();
+        if (d.choices && d.choices[0]) {
+          d.choices[0].message.content.replace(/\*/g, '').split('\n').forEach(l => { if (l.includes(':')) scriptLines.push(l.trim()); });
+          break;
+        }
+      } catch (e) {}
+    }
+  }
+
+  let idx = 0;
+  while (scriptLines.join(' ').split(/\s+/).length < targetMins * 130) {
+    const sp = chars[idx % chars.length];
+    const dlg = LINES_POOL[(epNum + idx) % LINES_POOL.length];
+    scriptLines.push(`${sp}: পর্ব ${epNum}-এর এই মুহূর্তে, ${dlg}`);
+    idx++;
+  }
+  scriptLines.push(`কথক: কী হবে এরপর? জানতে হলে চোখ রাখুন ${title}-এর আগামী পর্বে!`);
+
+  mem[title] = { ep: epNum, chars: chars, recap: scriptLines.slice(-4, -1).join(' ').slice(0, 200) };
+  localStorage.setItem('ashta_series_mem', JSON.stringify(mem));
+  refreshMemoryMenu();
+
+  const txtUrl = URL.createObjectURL(new Blob([scriptLines.join('\n')], { type: "text/plain;charset=utf-8" }));
+  const dlTxt = document.getElementById('dlTxt');
+  dlTxt.href = txtUrl; dlTxt.download = `${title}_Ep${epNum}_Script.txt`;
+
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  streamDest = audioCtx.createMediaStreamDestination();
+  const bgmGain = audioCtx.createGain(); bgmGain.gain.value = 0.03;
+  bgmGain.connect(audioCtx.destination); bgmGain.connect(streamDest);
+  (CATS[catKey] || CATS.serial).freqs.forEach(f => {
+    const o = audioCtx.createOscillator(); o.type = "sine"; o.frequency.value = f;
+    o.connect(bgmGain); o.start(); bgmNodes.push(o);
+  });
+
+  const canvas = document.getElementById('bgCanvas'), ctx = canvas.getContext('2d');
+  let curSp = `${title} - পর্ব ${epNum}`, curTxt = "গল্প শুরু হচ্ছে...";
+  function drawLoop() {
+    if (!running) return;
+    if (coverImg) { ctx.drawImage(coverImg, 0, 0, 960, 540); ctx.fillStyle = "rgba(5,8,17,0.6)"; ctx.fillRect(0, 0, 960, 540); }
+    else { ctx.fillStyle = "#050811"; ctx.fillRect(0, 0, 960, 540); }
+    ctx.fillStyle = "#38bdf8"; ctx.font = "bold 28px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(curSp, 480, 180);
+    ctx.fillStyle = "#f8fafc"; ctx.font = "20px sans-serif";
+    ctx.fillText(curTxt.slice(0, 52), 480, 250);
+    for (let i = 0; i < 30; i++) {
+      const h = Math.random() * 90 + 10; ctx.fillStyle = "#22c55e";
+      ctx.fillRect(180 + i * 20, 380 - h / 2, 12, h);
+    }
+    requestAnimationFrame(drawLoop);
+  }
+  if (outType === "video") drawLoop();
+
+  const stream = (outType === "audio") ? streamDest.stream : new MediaStream([...canvas.captureStream(15).getVideoTracks(), ...streamDest.stream.getAudioTracks()]);
+  chunks = [];
+  recorder = new MediaRecorder(stream);
+  recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+  recorder.onstop = () => {
+    if (chunks.length > 0) {
+      const blob = new Blob(chunks, { type: outType === "audio" ? "audio/webm" : "video/webm" });
+      const mediaUrl = URL.createObjectURL(blob);
+      const dlMedia = document.getElementById('dlMedia');
+      dlMedia.href = mediaUrl; dlMedia.download = `${title}_Ep${epNum}.webm`;
+      document.getElementById('dlBox').style.display = 'block';
+    }
+  };
+  recorder.start(1000);
+
+  const startMs = Date.now(), targetMs = targetMins * 60 * 1000;
+  let lineIdx = 0;
+  while (running && (Date.now() - startMs) < targetMs) {
+    const line = scriptLines[lineIdx % scriptLines.length];
+    lineIdx++;
+    let sp = "কথক", dl = line;
+    if (line.includes(':')) { const p = line.split(':'); sp = p[0].trim(); dl = p.slice(1).join(':').trim(); }
+    curSp = sp; curTxt = dl;
+
+    const elapsed = Date.now() - startMs;
+    const pct = 15 + Math.min(85, Math.round((elapsed / targetMs) * 85));
+    const rem = Math.max(0, Math.ceil((targetMs - elapsed) / 60000));
+    setStatus(pct, `🎙️ রেকর্ড হচ্ছে (${pct}%) | বাকি: ${rem} মিনিট — ${sp}`);
+
+    const ttsUrl = await getCorsFreeTTSAudio(dl);
+    if (ttsUrl) {
+      try {
+        const aud = new Audio(ttsUrl);
+        const src = audioCtx.createMediaElementSource(aud);
+        src.connect(audioCtx.destination); src.connect(streamDest);
+        await new Promise((r, rej) => { aud.onended = r; aud.onerror = rej; aud.play().catch(rej); });
+        URL.revokeObjectURL(ttsUrl);
+      } catch (e) { await new Promise(r => setTimeout(r, 2500)); }
+    } else {
+      await new Promise(r => setTimeout(r, 3000));
+    }
+  }
+
+  stopStudio();
+  setStatus(100, "✅ সম্পন্ন! নিচের সবুজ বাটনে চাপ দিয়ে ফাইলগুলো সেভ করুন।");
+}
+
+function stopStudio() {
+  running = false;
+  bgmNodes.forEach(n => { try { n.stop(); } catch (e) {} }); bgmNodes = [];
+  if (recorder && recorder.state !== "inactive") { try { recorder.stop(); } catch (e) {} }
+  if (audioCtx) { try { audioCtx.close(); } catch (e) {} audioCtx = null; }
+  if (wakeLock) { try { wakeLock.release(); } catch (e) {} wakeLock = null; }
+  document.getElementById('startBtn').disabled = false;
+  document.getElementById('nextBtn').disabled = false;
+  document.getElementById('stopBtn').style.display = 'none';
+}
 </script>
 </body>
 </html>
