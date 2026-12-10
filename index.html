@@ -30,33 +30,34 @@ body{background:#020617;color:#f8fafc;overflow-x:hidden}
 select,input,button{padding:10px;border-radius:7px;border:1px solid #334155;background:#020617;color:#fff;font-size:13px}
 button{background:#16a34a;border:none;font-weight:bold;cursor:pointer}
 button.stop{background:#dc2626}
+button.reset{background:#475569;font-size:12px}
 </style>
 </head>
 <body>
 
 <div class="tv-screen" id="tvScreen">
   <div class="top-bar">
-    <div class="live-badge"><span class="dot"></span> LIVE TV • <span id="viewerCount">1,248</span> দর্শক</div>
+    <div class="live-badge"><span class="dot"></span> LIVE STREAM • ২৪×৭</div>
     <div class="ch-logo">📺 অষ্টাবক্র বাংলা HD</div>
   </div>
 
   <div class="stage">
-    <div class="ep-tag" id="epBanner">প্রাইম টাইম মেগা সিরিয়াল • পর্ব ১</div>
+    <div class="ep-tag" id="epBanner">প্রাইম টাইম মেগা সিরিয়াল</div>
     <div class="speaker" id="speakerName">অষ্টাবক্র স্টুডিও</div>
     <div class="subtitle" id="subText">নিচের "▶ লাইভ চ্যানেল চালু করুন" বাটনে চাপ দিয়ে সম্প্রচার শুরু করুন...</div>
     <div class="wave" id="waveBox"></div>
   </div>
 
   <div class="ticker-wrap">
-    <div class="ticker" id="tickerText">🔥 ব্রেকিং আপডেট: অষ্টাবক্র বাংলা টিভিতে এখন চলছে নন-স্টপ মেগা সিরিয়াল ও রহস্য নাটক! • 🛒 স্পেশাল অফার: সেরা স্মার্টফোন ও গ্যাজেট কিনুন আজই বিশেষ ছাড়ে! • 📲 আপনার ব্যবসার বিজ্ঞাপন দিতে যোগাযোগ করুন।</div>
+    <div class="ticker">🔥 ব্রেকিং আপডেট: অষ্টাবক্র বাংলা টিভিতে এখন চলছে নন-স্টপ মেগা সিরিয়াল ও রহস্য নাটক! • 🛒 স্পেশাল অফার: সেরা স্মার্টফোন ও গ্যাজেট কিনুন আজই বিশেষ ছাড়ে! • 📲 আপনার ব্যবসার বিজ্ঞাপন দিতে যোগাযোগ করুন।</div>
   </div>
 
   <div class="ad-overlay" id="adOverlay">
     <div class="ad-card">
       <div style="color:#facc15;font-size:11px;font-weight:bold">📢 স্পনসর বিজ্ঞাপন (<span id="adTimer">8</span> সেকেন্ড)</div>
-      <div style="font-size:16px;font-weight:bold;margin:6px 0" id="adTitle">Worker OS ও স্মার্ট অ্যাপ ডাউনলোড করুন!</div>
-      <div style="font-size:12px;color:#cbd5e1" id="adDesc">নির্মাণ ও দৈনন্দিন কাজের সেরা ডিজিটাল সমাধান এখন আপনার মোবাইলে।</div>
-      <a class="ad-btn" id="adLink" href="https://ak3659237-star.github.io/Worker-OS/" target="_blank">📲 এখনই ভিজিট / ইনস্টল করুন</a>
+      <div style="font-size:16px;font-weight:bold;margin:6px 0">Worker OS ও স্মার্ট অ্যাপ ডাউনলোড করুন!</div>
+      <div style="font-size:12px;color:#cbd5e1">নির্মাণ ও দৈনন্দিন কাজের সেরা ডিজিটাল সমাধান এখন আপনার মোবাইলে।</div>
+      <a class="ad-btn" href="https://ak3659237-star.github.io/Worker-OS/" target="_blank">📲 এখনই ভিজিট / ইনস্টল করুন</a>
     </div>
   </div>
 </div>
@@ -78,6 +79,9 @@ button.stop{background:#dc2626}
     <button id="playBtn" onclick="startLiveChannel()">▶ লাইভ চ্যানেল চালু করুন</button>
     <button class="stop" onclick="stopLiveChannel()">⏹ সম্প্রচার বন্ধ</button>
   </div>
+  <div class="row" style="margin-bottom:0">
+    <button class="reset" onclick="resetEpisodeMemory()">🔄 পর্ব ১ থেকে নতুন করে শুরু করুন</button>
+  </div>
 </div>
 <script>
 const PROGRAMS = {
@@ -95,10 +99,12 @@ const SCENES = [
   "আমার মন বলছে এই ঘটনার পেছনে এমন একজন মানুষের হাত আছে যাকে আমরা সবাই বিশ্বাস করি!",
   "সাবধান! দরজার ওপাশে কেউ দাঁড়িয়ে আমাদের সব কথা আড়ি পেতে শুনছে, গলা নিচু করে কথা বলো।",
   "গত দশ বছর ধরে যে রহস্য সবাইকে তাড়া করে বেড়াচ্ছে, আজ তার শেষ অধ্যায় লেখা হবে।",
-  "তোমার এত বড় সাহস! তুমি আমার চোখের দিকে তাকিয়ে এত বড় মিথ্যা কথা বলছ?"
+  "তোমার এত বড় সাহস! তুমি আমার চোখের দিকে তাকিয়ে এত বড় মিথ্যা কথা বলছ?",
+  "অন্ধকার যতই ঘন হোক না কেন, ভোরের আলো ঠিকই ফুটবে আর অপরাধী ধরা পড়বেই।",
+  "চলো, আর এক মুহূর্ত দেরি না করে এখনই আমরা আসল সত্যের মুখোমুখি হই!"
 ];
 
-let isLive = false, audioCtx = null, bgmGain = null, oscList = [], lineCounter = 0, episodeNum = 1;
+let isLive = false, audioCtx = null, bgmGain = null, oscList = [], lineCounter = 0;
 document.getElementById('apiKey').value = localStorage.getItem('ashta_live_key') || '';
 
 const waveBox = document.getElementById('waveBox');
@@ -109,11 +115,23 @@ setInterval(() => {
   document.querySelectorAll('.bar').forEach(b => {
     b.style.height = isLive ? (Math.floor(Math.random() * 22) + 4) + 'px' : '5px';
   });
-  if (isLive) {
-    const v = parseInt(document.getElementById('viewerCount').innerText.replace(',', '')) + Math.floor(Math.random() * 5 - 2);
-    document.getElementById('viewerCount').innerText = Math.max(850, v).toLocaleString();
-  }
 }, 250);
+
+function getSavedEp(title) {
+  const mem = JSON.parse(localStorage.getItem('ashta_tv_ep_mem') || '{}');
+  return mem[title] || 1;
+}
+
+function saveNextEp(title, nextEp) {
+  const mem = JSON.parse(localStorage.getItem('ashta_tv_ep_mem') || '{}');
+  mem[title] = nextEp;
+  localStorage.setItem('ashta_tv_ep_mem', JSON.stringify(mem));
+}
+
+function resetEpisodeMemory() {
+  localStorage.removeItem('ashta_tv_ep_mem');
+  alert("সব সিরিয়ালের মেমোরি রিসেট হয়েছে! এখন থেকে আবার পর্ব ১ শুরু হবে।");
+}
 
 function startBGM(freqs) {
   audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -159,7 +177,11 @@ async function showCommercialBreak() {
 }
 
 async function fetchLiveEpisode(prog, ep, apiKey) {
-  let lines = [`কথক: অষ্টাবক্র বাংলা টিভিতে এখন দেখছেন ${prog.title}, পর্ব ${ep}।`];
+  let lines = [
+    ep > 1
+      ? `কথক: গত পর্বের পর থেকে শুরু হচ্ছে ${prog.title}, আজকের নতুন পর্ব ${ep}।`
+      : `কথক: অষ্টাবক্র বাংলা টিভিতে শুরু হচ্ছে বিশেষ ধারাবাহিক ${prog.title}, প্রথম পর্ব।`
+  ];
   if (apiKey) {
     try {
       const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
@@ -167,7 +189,7 @@ async function fetchLiveEpisode(prog, ep, apiKey) {
         headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
         body: JSON.stringify({
           model: "google/gemini-2.0-flash-exp:free",
-          messages: [{ role: "user", content: `Write Episode ${ep} of Bengali TV drama '${prog.title}'. Characters: ${prog.chars.join(', ')}. Write 16 dramatic lines in format 'Character: Dialogue'. No markdown.` }]
+          messages: [{ role: "user", content: `Write Episode ${ep} of Bengali TV drama '${prog.title}'. Characters: ${prog.chars.join(', ')}. Write 16 natural dramatic dialogues in format 'Character: Dialogue'. Do NOT repeat episode numbers inside dialogues. No markdown.` }]
         })
       });
       const data = await res.json();
@@ -181,8 +203,8 @@ async function fetchLiveEpisode(prog, ep, apiKey) {
   if (lines.length < 5) {
     for (let i = 0; i < 12; i++) {
       const sp = prog.chars[(ep + i) % prog.chars.length];
-      const dlg = SCENES[(ep * 2 + i) % SCENES.length];
-      lines.push(`${sp}: পর্ব ${ep}-এর এই মুহূর্তে, ${dlg}`);
+      const dlg = SCENES[(ep * 3 + i) % SCENES.length];
+      lines.push(`${sp}: ${dlg}`);
     }
   }
   lines.push(`কথক: কী হবে এরপর? জানতে হলে চোখ রাখুন ${prog.title}-এর পরবর্তী পর্বে!`);
@@ -203,13 +225,14 @@ async function startLiveChannel() {
   startBGM(prog.freqs);
 
   while (isLive) {
-    document.getElementById('epBanner').innerText = `🔴 লাইভ সম্প্রচার • ${prog.title} • পর্ব ${episodeNum}`;
-    const script = await fetchLiveEpisode(prog, episodeNum, apiKey);
+    let currentEp = getSavedEp(prog.title);
+    document.getElementById('epBanner').innerText = `🔴 লাইভ সম্প্রচার • ${prog.title} • পর্ব ${currentEp}`;
+    const script = await fetchLiveEpisode(prog, currentEp, apiKey);
 
     for (let raw of script) {
       if (!isLive) break;
       lineCounter++;
-      if (lineCounter % 10 === 0) {
+      if (lineCounter % 12 === 0) {
         await showCommercialBreak();
         if (!isLive) break;
       }
@@ -226,7 +249,9 @@ async function startLiveChannel() {
       const isFem = /তানিয়া|মন্দিরা|ঠাকুমা|সুমিত্রা|রাই|নীলাঞ্জনা|মায়া|মিসেস/.test(sp);
       await speakLive(dlg, isFem);
     }
-    episodeNum++;
+    if (isLive) {
+      saveNextEp(prog.title, currentEp + 1);
+    }
   }
 }
 
