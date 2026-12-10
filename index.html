@@ -3,245 +3,253 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>অষ্টাবক্র বাংলা HD — A-to-Z ২৪×৭ লাইভ টিভি</title>
+<title>অষ্টাবক্র ওপেন-সোর্স মিডিয়া হাব (নতুন সিস্টেম)</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui,sans-serif;margin:0;padding:0}
 body{background:#020617;color:#f8fafc;overflow-x:hidden;width:100%}
-.tv-wrap{width:100%;max-width:720px;margin:0 auto;background:#090d16}
-.tv-screen{position:relative;width:100%;aspect-ratio:16/9;background:#020617;background-size:cover;background-position:center;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border-bottom:2px solid #1e293b}
-.shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(2,6,23,0.75),rgba(2,6,23,0.55),rgba(2,6,23,0.9));z-index:1}
+.app{width:100%;max-width:720px;margin:0 auto;padding-bottom:24px}
+.screen{position:relative;width:100%;aspect-ratio:16/9;background:#090d16;background-size:cover;background-position:center;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border-bottom:2px solid #38bdf8}
+.shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(2,6,23,0.75),rgba(2,6,23,0.45),rgba(2,6,23,0.92));z-index:2}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:1;display:none}
 .top-bar,.stage,.ticker-wrap{position:relative;z-index:3}
-.top-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;gap:5px}
-.live-badge{background:#dc2626;color:#fff;font-size:10px;font-weight:bold;padding:4px 8px;border-radius:4px;display:flex;align-items:center;gap:4px}
+.top-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 10px}
+.badge{background:#dc2626;color:#fff;font-size:10px;font-weight:bold;padding:4px 8px;border-radius:4px;display:flex;align-items:center;gap:4px}
 .dot{width:7px;height:7px;background:#fff;border-radius:50%;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:0.2}}
-.clock-pill{background:rgba(15,23,42,0.85);border:1px solid #334155;color:#facc15;padding:4px 7px;border-radius:5px;font-size:10px;font-weight:bold}
-.ch-logo{background:rgba(15,23,42,0.9);border:1px solid #38bdf8;color:#38bdf8;padding:4px 8px;border-radius:5px;font-size:11px;font-weight:bold}
+.logo{background:rgba(15,23,42,0.9);border:1px solid #38bdf8;color:#38bdf8;padding:4px 8px;border-radius:5px;font-size:11px;font-weight:bold}
 .stage{text-align:center;padding:0 12px}
-.slot-tag{color:#facc15;font-size:11px;font-weight:bold;margin-bottom:3px;text-shadow:0 1px 4px #000}
-.speaker{color:#38bdf8;font-size:17px;font-weight:bold;margin-bottom:5px;text-shadow:0 2px 6px #000}
-.subtitle{background:rgba(2,6,23,0.86);border:1px solid #334155;padding:8px 10px;border-radius:7px;font-size:13px;line-height:1.45;color:#f8fafc;min-height:54px;display:flex;align-items:center;justify-content:center}
-.wave{display:flex;justify-content:center;gap:3px;height:20px;align-items:center;margin-top:5px}
-.bar{width:3px;height:5px;background:#22c55e;border-radius:2px;transition:height 0.12s}
+.tag{color:#facc15;font-size:11px;font-weight:bold;margin-bottom:3px;text-shadow:0 1px 4px #000}
+.title{color:#38bdf8;font-size:17px;font-weight:bold;margin-bottom:5px;text-shadow:0 2px 6px #000}
+.sub{background:rgba(2,6,23,0.86);border:1px solid #334155;padding:8px 10px;border-radius:7px;font-size:13px;line-height:1.45;color:#f8fafc;min-height:54px;display:flex;align-items:center;justify-content:center}
 .ticker-wrap{background:#b91c1c;color:#fff;font-size:11px;font-weight:bold;padding:5px 0;white-space:nowrap;overflow:hidden}
-.ticker{display:inline-block;padding-left:100%;animation:scroll 35s linear infinite}
+.ticker{display:inline-block;padding-left:100%;animation:scroll 34s linear infinite}
 @keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
-.mute-banner{position:absolute;top:40px;left:50%;transform:translateX(-50%);background:#facc15;color:#020617;font-size:11px;font-weight:bold;padding:5px 12px;border-radius:20px;z-index:8;box-shadow:0 4px 12px rgba(0,0,0,0.7);white-space:nowrap}
-.ad-overlay{position:absolute;inset:0;background:rgba(2,6,23,0.95);z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
-.ad-card{background:#0f172a;border:2px solid #facc15;border-radius:10px;padding:14px;width:92%;max-width:330px}
-.ad-btn{display:inline-block;background:#22c55e;color:#022c22;font-weight:bold;padding:8px 16px;border-radius:6px;text-decoration:none;margin-top:8px;font-size:12px}
-.guide-box{padding:10px;background:#0f172a;margin:8px;border-radius:9px;border:1px solid #1e293b}
-.guide-title{font-size:12px;color:#38bdf8;font-weight:bold;margin-bottom:6px;display:flex;justify-content:space-between}
-.slot-item{display:flex;justify-content:space-between;align-items:center;padding:7px 8px;background:#020617;border-radius:6px;margin-bottom:5px;font-size:12px;border-left:3px solid #334155;cursor:pointer}
-.slot-item.now{border-left-color:#22c55e;background:#064e3b33}
-.slot-badge{font-size:10px;padding:2px 6px;border-radius:4px;background:#1e293b;color:#94a3b8}
-.slot-item.now .slot-badge{background:#16a34a;color:#fff}
-.mini-ctrl{display:flex;gap:6px;padding:0 8px 12px}
-.mini-ctrl button{flex:1;padding:9px;border-radius:6px;border:none;background:#0284c7;color:#fff;font-size:12px;font-weight:bold;cursor:pointer}
+.mute-tip{position:absolute;top:40px;left:50%;transform:translateX(-50%);background:#facc15;color:#020617;font-size:11px;font-weight:bold;padding:5px 12px;border-radius:20px;z-index:8;white-space:nowrap}
+.sec-head{padding:12px 10px 6px;font-size:13px;font-weight:bold;color:#38bdf8;display:flex;justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding:0 10px}
+.box{background:#0f172a;border:1.5px solid #1e293b;border-radius:11px;padding:11px;cursor:pointer;transition:0.2s}
+.box.active{border-color:#22c55e;background:linear-gradient(145deg,#064e3b66,#0f172a)}
+.box-top{font-size:10px;color:#94a3b8;font-weight:bold;display:flex;justify-content:space-between;margin-bottom:4px}
+.box.active .box-top span:last-child{color:#22c55e}
+.box-icon{font-size:22px;margin-bottom:4px}
+.box-name{font-size:13px;font-weight:bold;color:#f8fafc;margin-bottom:3px}
+.box-desc{font-size:11px;color:#94a3b8;line-height:1.3}
+audio{display:none}
 </style>
 </head>
 <body>
 
-<div class="tv-wrap">
-  <div class="tv-screen" id="tvScreen" onclick="enableAudio()">
-    <div class="shade"></div>
+<div class="app">
+  <div class="screen" id="screen" onclick="enableSound()">
+    <video id="vidPlayer" playsinline controls></video>
+    <div class="shade" id="shade"></div>
     <div class="top-bar">
-      <div class="live-badge"><span class="dot"></span> ON AIR • ২৪×৭</div>
-      <div class="clock-pill" id="liveClock">00:00:00</div>
-      <div class="ch-logo">📺 অষ্টাবক্র বাংলা HD</div>
+      <div class="badge"><span class="dot"></span> OPEN SERVER • ২৪×৭</div>
+      <div class="logo" id="topLabel">🎬 বক্স ০১</div>
     </div>
 
-    <div class="mute-banner" id="muteBanner">🔊 আওয়াজ ও বাংলা ভয়েস শুনতে পর্দায় ট্যাপ করুন</div>
+    <div class="mute-tip" id="muteTip">🔊 আওয়াজ ও ভয়েস চালু করতে পর্দায় ট্যাপ করুন</div>
 
-    <div class="stage">
-      <div class="slot-tag" id="epBanner">A-to-Z লাইভ সিস্টেম লোড হচ্ছে...</div>
-      <div class="speaker" id="speakerName">অষ্টাবক্র বাংলা টিভি</div>
-      <div class="subtitle" id="subText">কপিরাইট-মুক্ত লাইভ ডাটা ও অনুষ্ঠান স্বয়ংক্রিয়ভাবে যুক্ত হচ্ছে...</div>
-      <div class="wave" id="waveBox"></div>
+    <div class="stage" id="stage">
+      <div class="tag" id="tagText">কপিরাইট-মুক্ত ওপেন মিডিয়া সিস্টেম</div>
+      <div class="title" id="titleText">স্বাগতম</div>
+      <div class="sub" id="subText">নিচের যেকোনো বক্সে ক্লিক করলে সেই সার্ভারের লাইভ কন্টেন্ট চলবে...</div>
     </div>
 
     <div class="ticker-wrap">
-      <div class="ticker" id="newsTicker">📰 তাজা বাংলা সংবাদ ও আবহাওয়া আপডেট লোড হচ্ছে...</div>
-    </div>
-
-    <div class="ad-overlay" id="adOverlay">
-      <div class="ad-card">
-        <div style="color:#facc15;font-size:11px;font-weight:bold">📢 বিরতি বিজ্ঞাপন (<span id="adTimer">6</span> সেকেন্ড)</div>
-        <div style="font-size:15px;font-weight:bold;margin:5px 0">Worker OS — স্মার্ট কাজের ডিজিটাল অ্যাপ</div>
-        <div style="font-size:11px;color:#cbd5e1">নির্মাণ, হিসাব ও দৈনন্দিন কাজের সেরা সমাধান।</div>
-        <a class="ad-btn" href="https://ak3659237-star.github.io/Worker-OS/" target="_blank" onclick="event.stopPropagation()">📲 ভিজিট / ইনস্টল করুন</a>
-      </div>
+      <div class="ticker" id="ticker">🌐 লাইভ বাংলা সংবাদ, ভূমিকম্প ও আবহাওয়া আপডেট যুক্ত হচ্ছে...</div>
     </div>
   </div>
 
-  <div class="guide-box">
-    <div class="guide-title">
-      <span>📡 A-to-Z অটোমেটিক ২৪×৭ টিভি শিডিউল (সিরিয়াল বাই সিরিয়াল)</span>
-      <span style="color:#22c55e">ZERO-REPEAT</span>
-    </div>
-    <div id="scheduleList"></div>
+  <div class="sec-head">
+    <span>🗂️ ৬টি মৌলিক ওপেন-সার্ভার বক্স (আগের টিভি চ্যানেল বাদে)</span>
+    <span style="color:#22c55e;font-size:11px">১০০% কপিরাইট-মুক্ত</span>
   </div>
 
-  <div class="mini-ctrl">
-    <button onclick="skipNext()">⏭️ পরের অনুষ্ঠানে যান</button>
-    <button style="background:#7c3aed" onclick="refreshLiveTicker()">🔄 তাজা খবর আপডেট</button>
-  </div>
+  <div class="grid" id="boxGrid"></div>
+  <audio id="audPlayer" crossorigin="anonymous"></audio>
 </div>
 <script>
-const A2Z_CHANNELS = [
-  { id:"news",      name:"১. লাইভ বাংলা সংবাদ ও আবহাওয়া (Google News + Meteo)", bgPrompt:"bengali%20tv%20news%20studio%20modern%20hd", freqs:[110,165] },
-  { id:"quotes",    name:"২. সুপ্রভাত ও মনীষীদের বাণী (Wikiquote Live)", bgPrompt:"sunrise%20over%20ganges%20river%20peaceful%20morning", freqs:[174,261.6] },
-  { id:"story",     name:"৩. ক্লাসিক বাংলা সাহিত্য ও ছোটগল্প (Wikisource Live)", bgPrompt:"vintage%20bengali%20library%20books%20warm%20lamp", freqs:[146.8,220] },
-  { id:"knowledge", name:"৪. অজানা ইতিহাস ও বিজ্ঞান ডকুমেন্টারি (Wikipedia Live)", bgPrompt:"ancient%20indian%20architecture%20mystery%20cinematic", freqs:[82,164] },
-  { id:"drama",     name:"৫. প্রাইম টাইম মেগা সিরিয়াল: কুটুম (অরিজিনাল)", bgPrompt:"dramatic%20bengali%20mansion%20interior%20evening", freqs:[130.8,196] },
-  { id:"horror",    name:"৬. গভীর রাতের ভৌতিক আসর (রহস্য ও অলৌকিক)", bgPrompt:"haunted%20old%20zamindar%20palace%20full%20moon%20night", freqs:[55,110] }
+const BOXES = [
+  { id:"archive_vid", num:"BOX 01", icon:"🎬", name:"ক্লাসিক সিনেমা ও কার্টুন", desc:"Internet Archive পাবলিক ডোমেইন ভিডিও স্ট্রিম" },
+  { id:"wikisource",  num:"BOX 02", icon:"📚", name:"বাংলা সাহিত্য ও গল্প পাঠ", desc:"রবীন্দ্রনাথ-শরৎচন্দ্রের আসল গল্প (Wikisource)" },
+  { id:"quiz_show",   num:"BOX 03", icon:"🧠", name:"লাইভ কুইজ ও সাধারণ জ্ঞান", desc:"Open Trivia ও উইকিপিডিয়া প্রশ্নোত্তর" },
+  { id:"space_earth", num:"BOX 04", icon:"🌍", name:"মহাকাশ, ভূমিকম্প ও আবহাওয়া", desc:"NASA ছবি, USGS ভূমিকম্প ও আবহাওয়া রাডার" },
+  { id:"fm_radio",    num:"BOX 05", icon:"📻", name:"বাংলা এফএম রেডিও স্টেশন", desc:"Radio Browser সার্ভার থেকে লাইভ অডিও" },
+  { id:"news_market", num:"BOX 06", icon:"📰", name:"তাজা সংবাদ ও মার্কেট দর", desc:"Google News বাংলা ও CoinGecko লাইভ দর" }
 ];
 
-let audioUnlocked = false, audioCtx = null, bgmGain = null, oscList = [], curIdx = 0, forceSkip = false, lineCount = 0;
+const ARCHIVE_MP4S = [
+  { title:"Popeye the Sailor Meets Sindbad (Public Domain Cartoon)", url:"https://archive.org/download/Popeye_the_Sailor_Meets_Sindbad_the_Sailor/Popeye_the_Sailor_Meets_Sindbad_the_Sailor_512kb.mp4" },
+  { title:"Night of the Living Dead (1968 Public Domain Classic)", url:"https://archive.org/download/night_of_the_living_dead/night_of_the_living_dead_512kb.mp4" },
+  { title:"Superman: The Mechanical Monsters (1941 Classic)", url:"https://archive.org/download/superman_mechanical_monsters/superman_mechanical_monsters_512kb.mp4" }
+];
 
-const waveBox = document.getElementById('waveBox');
-for (let i = 0; i < 24; i++) { const b = document.createElement('div'); b.className = 'bar'; waveBox.appendChild(b); }
-setInterval(() => {
-  document.getElementById('liveClock').innerText = new Date().toLocaleTimeString('bn-BD', { hour12: true });
-  document.querySelectorAll('.bar').forEach(b => { b.style.height = (Math.floor(Math.random() * 16) + 4) + 'px'; });
-}, 300);
+let activeIdx = 1, runToken = 0, soundOn = false;
 
-function renderList(active) {
-  document.getElementById('scheduleList').innerHTML = A2Z_CHANNELS.map((c, i) => `
-    <div class="slot-item ${i === active ? 'now' : ''}" onclick="jumpSlot(${i})">
-      <div><b>${c.name}</b></div>
-      <span class="slot-badge">${i === active ? '🔴 এখন চলছে' : 'অপেক্ষমাণ'}</span>
+function renderBoxes() {
+  document.getElementById('boxGrid').innerHTML = BOXES.map((b, i) => `
+    <div class="box ${i === activeIdx ? 'active' : ''}" onclick="openBox(${i})">
+      <div class="box-top"><span>${b.num}</span><span>${i === activeIdx ? '● চলছে' : '▶ চালু করুন'}</span></div>
+      <div class="box-icon">${b.icon}</div>
+      <div class="box-name">${b.name}</div>
+      <div class="box-desc">${b.desc}</div>
     </div>
   `).join('');
 }
 
-function setScene(prompt, freqs) {
-  document.getElementById('tvScreen').style.backgroundImage = `url('https://image.pollinations.ai/prompt/${prompt}?width=800&height=450&nologo=true')`;
-  oscList.forEach(o => { try { o.stop(); } catch (e) {} }); oscList = [];
-  if (!audioUnlocked) return;
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  if (audioCtx.state === 'suspended') audioCtx.resume();
-  bgmGain = audioCtx.createGain(); bgmGain.gain.value = 0.03; bgmGain.connect(audioCtx.destination);
-  freqs.forEach(f => { const o = audioCtx.createOscillator(); o.type = "sine"; o.frequency.value = f; o.connect(bgmGain); o.start(); oscList.push(o); });
+function resetMedia() {
+  speechSynthesis.cancel();
+  const v = document.getElementById('vidPlayer'), a = document.getElementById('audPlayer');
+  v.pause(); v.src = ""; v.style.display = "none";
+  a.pause(); a.src = "";
+  document.getElementById('shade').style.display = "block";
+  document.getElementById('stage').style.display = "block";
 }
 
-function enableAudio() {
-  if (!audioUnlocked) {
-    audioUnlocked = true;
-    document.getElementById('muteBanner').style.display = 'none';
-    setScene(A2Z_CHANNELS[curIdx].bgPrompt, A2Z_CHANNELS[curIdx].freqs);
+function enableSound() {
+  if (!soundOn) {
+    soundOn = true;
+    document.getElementById('muteTip').style.display = "none";
+    openBox(activeIdx);
   }
 }
-function skipNext() { forceSkip = true; speechSynthesis.cancel(); }
-function jumpSlot(i) { curIdx = i; forceSkip = true; speechSynthesis.cancel(); }
 
-async function refreshLiveTicker() {
-  let tickerItems = [];
-  try {
-    const w = await (await fetch("https://api.open-meteo.com/v1/forecast?latitude=22.57&longitude=88.36&current_weather=true")).json();
-    if (w.current_weather) tickerItems.push(`🌤️ কলকাতা লাইভ তাপমাত্রা: ${w.current_weather.temperature}°C`);
-  } catch (e) {}
-  try {
-    const rss = await (await fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent("https://news.google.com/rss?hl=bn&gl=IN&ceid=IN:bn"))).json();
-    if (rss.items) rss.items.slice(0, 8).forEach(it => tickerItems.push("📰 " + it.title));
-  } catch (e) {}
-  if (tickerItems.length > 0) {
-    document.getElementById('newsTicker').innerText = tickerItems.join("   •   ");
-  }
-  return tickerItems;
+function openBox(idx) {
+  if (!soundOn) { soundOn = true; document.getElementById('muteTip').style.display = "none"; }
+  activeIdx = idx;
+  runToken++;
+  resetMedia();
+  renderBoxes();
+  startBoxEngine(idx, runToken);
 }
 
-async function fetchWikiText(domain) {
-  try {
-    const r = await (await fetch(`https://${domain}.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=1&prop=extracts&exintro=1&explaintext=1&format=json&origin=*`)).json();
-    const pages = r.query.pages;
-    const p = pages[Object.keys(pages)[0]];
-    const clean = (p.extract || "").replace(/\s+/g, ' ').trim();
-    if (clean.length > 60) {
-      const sentences = clean.split('।').map(s => s.trim()).filter(s => s.length > 15).slice(0, 5);
-      return [`কথক: এখন শুনছেন ${p.title}।`, ...sentences.map(s => `${p.title}: ${s}।`)];
-    }
-  } catch (e) {}
-  return null;
-}
-
-async function getSlotProgram(slotId) {
-  if (slotId === "news") {
-    const items = await refreshLiveTicker();
-    if (items.length > 1) return ["সংবাদ পাঠক: অষ্টাবক্র বাংলা টিভির তাজা সংবাদে স্বাগতম।", ...items.slice(0, 5).map(x => `ব্রেকিং নিউজ: ${x.replace(/^[^\s]+\s/, '')}`)];
-  }
-  if (slotId === "quotes") {
-    const wq = await fetchWikiText("bn.wikiquote");
-    if (wq) return wq;
-  }
-  if (slotId === "story") {
-    const ws = await fetchWikiText("bn.wikisource");
-    if (ws) return ws;
-  }
-  if (slotId === "knowledge") {
-    const wp = await fetchWikiText("bn.wikipedia");
-    if (wp) return wp;
-  }
-  if (slotId === "horror") {
-    return [
-      "কথক: গভীর রাতের ভৌতিক আসরে আজ শোনাবো পুরনো রাজবাড়ির রহস্য।",
-      "জমিদার হরনাথ: অমাবস্যার রাতে উত্তর দিকের ওই বন্ধ ঘর থেকে আজও নূপুরের শব্দ ভেসে আসে!",
-      "তান্ত্রিক ভৈরব: সাবধান! পূর্ণিমা না আসা পর্যন্ত ওই ঘরের তালা ভুলেও খুলবে না।"
-    ];
-  }
-  return [
-    "কথক: প্রাইম টাইম মেগা সিরিয়াল কুটুম-এ স্বাগতম।",
-    "তানিয়া: সত্যিটা যতই লুকিয়ে রাখা হোক, আজ সবার সামনে তা প্রকাশ পাবেই!",
-    "মন্দিরা দেবী: এই বাড়ির সম্মান বাঁচাতে আমাকে যেকোনো কঠিন সিদ্ধান্ত নিতে হবে।"
-  ];
-}
-
-function speakLine(text) {
+function speakBn(text) {
   return new Promise(res => {
-    if (!audioUnlocked) { setTimeout(res, Math.max(3000, text.length * 65)); return; }
-    if (bgmGain && audioCtx) bgmGain.gain.setTargetAtTime(0.012, audioCtx.currentTime, 0.1);
+    if (!soundOn) { setTimeout(res, Math.max(2800, text.length * 60)); return; }
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "bn-IN"; u.rate = 0.98;
     const vs = speechSynthesis.getVoices().filter(v => v.lang.includes("bn"));
     if (vs.length > 0) u.voice = vs[0];
-    u.onend = () => { if (bgmGain && audioCtx) bgmGain.gain.setTargetAtTime(0.03, audioCtx.currentTime, 0.15); setTimeout(res, 450); };
+    u.onend = () => setTimeout(res, 450);
     u.onerror = () => setTimeout(res, 2000);
     speechSynthesis.speak(u);
   });
 }
 
-async function runA2ZTV() {
-  refreshLiveTicker();
-  while (true) {
-    forceSkip = false;
-    const slot = A2Z_CHANNELS[curIdx];
-    const nextSlot = A2Z_CHANNELS[(curIdx + 1) % A2Z_CHANNELS.length];
-    renderList(curIdx);
-    setScene(slot.bgPrompt, slot.freqs);
+async function updateTicker() {
+  let list = [];
+  try {
+    const w = await (await fetch("https://api.open-meteo.com/v1/forecast?latitude=22.57&longitude=88.36&current_weather=true")).json();
+    if (w.current_weather) list.push(`🌤️ কলকাতা আবহাওয়া: ${w.current_weather.temperature}°C`);
+  } catch (e) {}
+  try {
+    const rss = await (await fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent("https://news.google.com/rss?hl=bn&gl=IN&ceid=IN:bn"))).json();
+    if (rss.items) rss.items.slice(0, 7).forEach(x => list.push("📰 " + x.title));
+  } catch (e) {}
+  if (list.length > 0) document.getElementById('ticker').innerText = list.join("   •   ");
+  return list;
+}
 
-    document.getElementById('epBanner').innerText = `🔴 চলছে: ${slot.name}`;
-    const lines = await getSlotProgram(slot.id);
+async function startBoxEngine(idx, token) {
+  const b = BOXES[idx];
+  document.getElementById('topLabel').innerText = `${b.icon} ${b.num}`;
+  document.getElementById('tagText').innerText = `সক্রিয় সার্ভার: ${b.name}`;
+
+  if (b.id === "archive_vid") {
+    const v = document.getElementById('vidPlayer');
+    let mIdx = 0;
+    const playMovie = () => {
+      if (token !== runToken) return;
+      const m = ARCHIVE_MP4S[mIdx % ARCHIVE_MP4S.length];
+      document.getElementById('shade').style.display = "none";
+      document.getElementById('stage').style.display = "none";
+      v.style.display = "block";
+      v.src = m.url;
+      v.play().catch(() => {});
+      mIdx++;
+    };
+    v.onended = playMovie;
+    playMovie();
+    return;
+  }
+
+  if (b.id === "fm_radio") {
+    document.getElementById('titleText').innerText = "📻 বাংলা এফএম রেডিও সার্ভার";
+    document.getElementById('subText').innerText = "লাইভ রেডিও স্টেশন সংযুক্ত হচ্ছে...";
+    try {
+      const r = await (await fetch("https://de1.api.radio-browser.info/json/stations/bylanguage/bengali?limit=10")).json();
+      const valid = r.filter(s => s.url_resolved && s.url_resolved.startsWith("https"));
+      if (valid.length > 0 && token === runToken) {
+        const st = valid[Math.floor(Math.random() * valid.length)];
+        const a = document.getElementById('audPlayer');
+        a.src = st.url_resolved;
+        await a.play();
+        document.getElementById('titleText').innerText = "📻 " + st.name;
+        document.getElementById('subText').innerText = "সরাসরি লাইভ বাংলা অডিও স্ট্রিম চলছে...";
+      }
+    } catch (e) { document.getElementById('subText').innerText = "রেডিও সার্ভার লোড হতে সময় নিচ্ছে..."; }
+    return;
+  }
+
+  while (token === runToken) {
+    let lines = [];
+    if (b.id === "wikisource") {
+      document.getElementById('screen').style.backgroundImage = "url('https://image.pollinations.ai/prompt/classic%20bengali%20literature%20books%20warm%20light?width=800&height=450&nologo=true')";
+      try {
+        const r = await (await fetch("https://bn.wikisource.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=1&prop=extracts&exintro=1&explaintext=1&format=json&origin=*")).json();
+        const p = r.query.pages[Object.keys(r.query.pages)[0]];
+        const parts = (p.extract || "").replace(/\s+/g, ' ').split('।').map(s => s.trim()).filter(s => s.length > 15).slice(0, 4);
+        if (parts.length > 0) lines = [`${p.title}: ${parts[0]}।`, ...parts.slice(1).map(x => `${p.title}: ${x}।`)];
+      } catch (e) {}
+    } else if (b.id === "quiz_show") {
+      document.getElementById('screen').style.backgroundImage = "url('https://image.pollinations.ai/prompt/modern%20quiz%20show%20stage%20blue%20neon?width=800&height=450&nologo=true')";
+      try {
+        const q = await (await fetch("https://opentdb.com/api.php?amount=3&type=multiple")).json();
+        q.results.forEach(item => {
+          lines.push(`প্রশ্ন (${item.category}): ${item.question.replace(/&quot;/g,'"').replace(/&#039;/g,"'")}`);
+          lines.push(`সঠিক উত্তর: ${item.correct_answer.replace(/&quot;/g,'"').replace(/&#039;/g,"'")}`);
+        });
+      } catch (e) {}
+    } else if (b.id === "space_earth") {
+      try {
+        const nasa = await (await fetch("https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY")).json();
+        if (nasa.url) document.getElementById('screen').style.backgroundImage = `url('${nasa.url}')`;
+        lines.push(`নাসা মহাকাশ চিত্র: ${nasa.title}`);
+        const eq = await (await fetch("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson")).json();
+        if (eq.features && eq.features.length > 0) {
+          const f = eq.features[0].properties;
+          lines.push(`ভূমিকম্প রাডার আপডেট: ${f.place} এলাকায় ${f.mag} মাত্রার কম্পন রেকর্ড হয়েছে।`);
+        }
+      } catch (e) {}
+    } else if (b.id === "news_market") {
+      document.getElementById('screen').style.backgroundImage = "url('https://image.pollinations.ai/prompt/live%20news%20and%20financial%20data%20screen?width=800&height=450&nologo=true')";
+      const news = await updateTicker();
+      lines = news.map(x => `তাজা খবর: ${x.replace(/^[^\s]+\s/, '')}`);
+      try {
+        const cg = await (await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=inr")).json();
+        lines.push(`লাইভ মার্কেট দর: বিটকয়েন বর্তমানে ভারতীয় মুদ্রায় ${cg.bitcoin.inr.toLocaleString()} টাকা।`);
+      } catch (e) {}
+    }
+
+    if (lines.length === 0) lines = [`${b.name}: সার্ভার থেকে নতুন তথ্য লোড হচ্ছে...`];
 
     for (let raw of lines) {
-      if (forceSkip) break;
-      lineCount++;
-      if (lineCount % 10 === 0) {
-        document.getElementById('adOverlay').style.display = 'flex';
-        for (let s = 6; s > 0; s--) { if (forceSkip) break; document.getElementById('adTimer').innerText = s; await new Promise(r => setTimeout(r, 1000)); }
-        document.getElementById('adOverlay').style.display = 'none';
-        if (forceSkip) break;
-      }
-      let sp = "অষ্টাবক্র টিভি", dlg = raw;
-      if (raw.includes(':')) { const p = raw.split(':'); sp = p[0].trim(); dlg = p.slice(1).join(':').trim(); }
-      document.getElementById('speakerName').innerText = "🎙️ " + sp;
+      if (token !== runToken) break;
+      const [sp, ...rest] = raw.split(':');
+      const dlg = rest.length > 0 ? rest.join(':').trim() : raw;
+      document.getElementById('titleText').innerText = rest.length > 0 ? sp.trim() : b.name;
       document.getElementById('subText').innerText = dlg;
-      await speakLine(dlg);
+      await speakBn(dlg);
     }
-    curIdx = (curIdx + 1) % A2Z_CHANNELS.length;
   }
 }
 
-window.addEventListener('DOMContentLoaded', runA2ZTV);
+window.addEventListener('DOMContentLoaded', () => {
+  updateTicker();
+  renderBoxes();
+  startBoxEngine(1, runToken);
+});
 </script>
 </body>
 </html>
